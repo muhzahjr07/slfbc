@@ -71,3 +71,36 @@ if (!function_exists('isRouteActive')) {
         return $current === $cleanPattern || str_starts_with($current, $cleanPattern . '/');
     }
 }
+
+if (!function_exists('youtube_video_id')) {
+    function youtube_video_id(?string $url): ?string {
+        if (empty($url)) {
+            return null;
+        }
+        if (preg_match('/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|live\/|shorts\/))([A-Za-z0-9_-]{11})/', $url, $m)) {
+            return $m[1];
+        }
+        return null;
+    }
+}
+
+if (!function_exists('render_article_content')) {
+    function render_article_content(?string $content): string {
+        $text = (string)($content ?? '');
+        if ($text === '') {
+            return '';
+        }
+
+        // Plain-text fallback when content does not contain structural HTML tags
+        if (!preg_match('/<(?:p|h[2-4]|ul|ol|li|blockquote)\b/i', $text)) {
+            return nl2br(e($text));
+        }
+
+        // Allow safe editorial HTML while stripping scripts, iframes, styles, and event handlers
+        $clean = preg_replace('/<(script|style|iframe|object|embed)\b[^>]*>.*?<\/\1>/is', '', $text) ?? $text;
+        $clean = strip_tags($clean, '<p><br><strong><em><b><i><ul><ol><li><h3><h4><blockquote><a>');
+        $clean = preg_replace('/\s+on[a-z]+\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)/i', '', $clean) ?? $clean;
+        $clean = preg_replace('/href\s*=\s*(["\'])\s*javascript:[^"\']*\1/i', 'href="#"', $clean) ?? $clean;
+        return $clean;
+    }
+}

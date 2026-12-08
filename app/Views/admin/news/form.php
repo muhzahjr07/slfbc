@@ -58,6 +58,21 @@ $actionUrl = $isEdit ? url('/admin/news/' . (int)$article['id'] . '/edit') : url
     </div>
 
     <div>
+      <label for="source_name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Press Outlet / Source Name</label>
+      <input type="text" id="source_name" name="source_name" class="w-full text-sm rounded border-slate-300 focus:ring-[#002654] focus:border-[#002654]" value="<?= e($formData['source_name'] ?? '') ?>" placeholder="e.g. Daily News, Paris Telegraph, Newsfirst">
+    </div>
+
+    <div>
+      <label for="source_url" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Original Source URL</label>
+      <input type="url" id="source_url" name="source_url" class="w-full text-sm rounded border-slate-300 focus:ring-[#002654] focus:border-[#002654]" value="<?= e($formData['source_url'] ?? '') ?>" placeholder="https://...">
+    </div>
+
+    <div>
+      <label for="video_url" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">YouTube Video URL (Optional)</label>
+      <input type="url" id="video_url" name="video_url" class="w-full text-sm rounded border-slate-300 focus:ring-[#002654] focus:border-[#002654]" value="<?= e($formData['video_url'] ?? '') ?>" placeholder="https://youtu.be/...">
+    </div>
+
+    <div>
       <label for="published_at" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Publication Timestamp</label>
       <input type="text" id="published_at" name="published_at" class="w-full text-sm rounded border-slate-300 focus:ring-[#002654] focus:border-[#002654]" value="<?= e($formData['published_at'] ?? date('Y-m-d H:i:s')) ?>">
     </div>

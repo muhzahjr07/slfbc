@@ -155,6 +155,12 @@ class NewsAdminController
             }
         }
         $post['cover_image'] = $coverPath;
+        if (!array_key_exists('gallery_images', $post)) {
+            $post['gallery_images'] = $article['gallery_images'] ?? null;
+        }
+        if (!array_key_exists('press_links', $post)) {
+            $post['press_links'] = $article['press_links'] ?? null;
+        }
 
         try {
             News::update($id, $post);

@@ -579,7 +579,7 @@ $oppImages = [
           <div class="bg-white border border-slate-200 rounded-lg overflow-hidden flex flex-col justify-between shadow-sm hover:border-slate-300 hover:shadow-md transition-all group">
             <div>
               <div class="std-card-img bg-slate-100">
-                <img src="<?= asset($art['cover_image'] ?: 'assets/images/news-logistics.jpg') ?>" alt="<?= e($art['title']) ?>" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <img src="<?= asset($art['cover_image'] ?: 'assets/images/news-logistics.jpg') ?>" alt="<?= e($art['title']) ?>" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
                 <span class="absolute top-3 left-3 px-2.5 py-1 bg-white/95 text-[#002654] font-bold text-[11px] uppercase tracking-wider rounded shadow">
                   <?= e($art['category_name'] ?? 'Communiqué') ?>
                 </span>

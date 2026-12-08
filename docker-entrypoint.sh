@@ -14,6 +14,9 @@ mkdir -p /var/www/html/storage/documents \
          /var/www/html/storage/logs \
          /var/www/html/public/uploads
 
+# Initialize/migrate database schema and ensure latest curated news are seeded
+php /var/www/html/bin/update-news.php || true
+
 chown -R www-data:www-data /var/www/html/storage /var/www/html/public/uploads /var/www/html/public/assets/images
 chmod -R 775 /var/www/html/storage /var/www/html/public/uploads /var/www/html/public/assets/images
 

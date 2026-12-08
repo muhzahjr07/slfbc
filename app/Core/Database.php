@@ -63,6 +63,8 @@ class Database
                 // Auto-create schema for SQLite if new
                 if ($isNew) {
                     self::initializeSqliteSchema(self::$pdo);
+                } else {
+                    self::ensureSqliteMigrations(self::$pdo);
                 }
             } else {
                 // MySQL 8+ / MariaDB
@@ -160,6 +162,11 @@ class Database
             excerpt TEXT NULL,
             content TEXT NOT NULL,
             cover_image TEXT NULL,
+            source_name TEXT NULL,
+            source_url TEXT NULL,
+            video_url TEXT NULL,
+            gallery_images TEXT NULL,
+            press_links TEXT NULL,
             author TEXT NOT NULL DEFAULT 'SLFBC Secretariat',
             published_at DATETIME NULL,
             status TEXT NOT NULL DEFAULT 'draft',
@@ -352,6 +359,7 @@ SQL;
             [2, 'Bilateral Delegations', 'bilateral-delegations'],
             [3, 'Trade Policy & Advisory', 'trade-policy-advisory'],
             [4, 'Member News', 'member-news'],
+            [5, 'Press & Media Coverage', 'press-media-coverage'],
         ];
         $ncStmt = $pdo->prepare("INSERT OR IGNORE INTO news_categories (id, name, slug) VALUES (?, ?, ?)");
         foreach ($newsCats as $nc) {
@@ -382,6 +390,21 @@ SQL;
         $nStmt = $pdo->prepare("INSERT OR REPLACE INTO news (id, category_id, title, slug, excerpt, content, cover_image, author, published_at, status, is_featured, meta_title, meta_description) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
         foreach ($news as $n) {
             $nStmt->execute($n);
+        }
+
+        // Curated Wine Evening & Fashion Show 2026 Press Coverage, Photos & Videos
+        $wineNewsFile = dirname(__DIR__, 2) . '/database/news_wine_evening_2026.php';
+        if (file_exists($wineNewsFile)) {
+            $wineArticles = require $wineNewsFile;
+            $wnStmt = $pdo->prepare("INSERT OR REPLACE INTO news (id, category_id, title, slug, excerpt, content, cover_image, source_name, source_url, video_url, gallery_images, press_links, author, published_at, status, is_featured, meta_title, meta_description) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+            foreach ($wineArticles as $wa) {
+                $wnStmt->execute([
+                    $wa['id'], $wa['category_id'], $wa['title'], $wa['slug'], $wa['excerpt'], $wa['content'],
+                    $wa['cover_image'], $wa['source_name'], $wa['source_url'], $wa['video_url'],
+                    $wa['gallery_images'], $wa['press_links'], $wa['author'], $wa['published_at'],
+                    $wa['status'], $wa['is_featured'], $wa['meta_title'], $wa['meta_description'],
+                ]);
+            }
         }
 
         // Events
@@ -453,6 +476,23 @@ SQL;
         $stStmt = $pdo->prepare("INSERT OR IGNORE INTO site_settings (key_name, key_value, description) VALUES (?, ?, ?)");
         foreach ($settings as $st) {
             $stStmt->execute($st);
+        }
+    }
+
+    private static function ensureSqliteMigrations(PDO $pdo): void
+    {
+        try {
+            $cols = [];
+            foreach ($pdo->query("PRAGMA table_info(news)")->fetchAll() as $c) {
+                $cols[$c['name']] = true;
+            }
+            foreach (['source_name', 'source_url', 'video_url', 'gallery_images', 'press_links'] as $col) {
+                if (!isset($cols[$col])) {
+                    $pdo->exec("ALTER TABLE news ADD COLUMN {$col} TEXT NULL");
+                }
+            }
+        } catch (\Throwable $e) {
+            error_log('SQLite migration notice: ' . $e->getMessage());
         }
     }
 

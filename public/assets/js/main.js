@@ -427,5 +427,51 @@ document.addEventListener('DOMContentLoaded', function () {
     lightboxModal.addEventListener('click', (e) => {
       if (e.target === lightboxModal) closeLightbox();
     });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lightboxModal.classList.contains('hidden')) {
+        closeLightbox();
+      }
+    });
+  }
+
+  // 10. News Section: Click-to-Play Lite YouTube Embeds
+  const ytTriggers = document.querySelectorAll('[data-yt-play]');
+  ytTriggers.forEach(function (trigger) {
+    trigger.addEventListener('click', function () {
+      const videoId = this.getAttribute('data-yt-play');
+      const videoTitle = this.getAttribute('data-yt-title') || 'SLFBC Video Coverage';
+      if (!videoId) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + '?autoplay=1&rel=0';
+      iframe.title = videoTitle;
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      iframe.className = 'w-full h-full absolute inset-0 border-0';
+      this.innerHTML = '';
+      this.appendChild(iframe);
+      this.classList.remove('cursor-pointer');
+    });
+  });
+
+  // 11. News Section: Press Coverage Archive Filter Tabs
+  const pressFilterBtns = document.querySelectorAll('[data-press-filter]');
+  const pressItems = document.querySelectorAll('[data-press-group]');
+  if (pressFilterBtns.length > 0 && pressItems.length > 0) {
+    pressFilterBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const filter = this.getAttribute('data-press-filter');
+        pressFilterBtns.forEach(b => {
+          b.classList.remove('bg-[#002654]', 'text-white', 'border-[#002654]');
+          b.classList.add('bg-white', 'text-slate-700', 'border-slate-300');
+        });
+        this.classList.add('bg-[#002654]', 'text-white', 'border-[#002654]');
+        this.classList.remove('bg-white', 'text-slate-700', 'border-slate-300');
+
+        pressItems.forEach(item => {
+          const group = item.getAttribute('data-press-group');
+          item.style.display = (filter === 'all' || group === filter) ? '' : 'none';
+        });
+      });
+    });
   }
 });
