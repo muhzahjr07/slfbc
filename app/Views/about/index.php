@@ -253,6 +253,12 @@
               </a>
             </li>
             <li class="pt-2 border-t border-slate-200">
+              <a href="https://www.emb-paris.gov.lk" target="_blank" rel="noopener noreferrer" class="text-[#002654] font-semibold hover:underline flex items-center justify-between">
+                <span>Embassy of Sri Lanka in France</span>
+                <span class="material-symbols-outlined text-xs">open_in_new</span>
+              </a>
+            </li>
+            <li class="pt-2 border-t border-slate-200">
               <a href="https://www.medefinternational.fr" target="_blank" rel="noopener noreferrer" class="text-[#002654] font-semibold hover:underline flex items-center justify-between">
                 <span>MEDEF International</span>
                 <span class="material-symbols-outlined text-xs">open_in_new</span>

@@ -185,6 +185,13 @@
           </h3>
           <ul class="space-y-3 text-xs text-slate-700 list-none p-0">
             <li>
+              <a href="https://www.emb-paris.gov.lk" target="_blank" rel="noopener noreferrer" class="text-[#002654] font-bold hover:underline inline-flex items-center gap-1">
+                <span>Embassy of Sri Lanka in France:</span>
+                <span class="material-symbols-outlined text-xs">open_in_new</span>
+              </a>
+              <span class="block">Diplomatic mission in Paris facilitating bilateral trade, tourism, and investment promotion.</span>
+            </li>
+            <li>
               <strong class="text-[#002654] block">Business France:</strong>
               National agency supporting the international development of the French economy.
             </li>
