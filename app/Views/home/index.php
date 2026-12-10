@@ -704,35 +704,35 @@ $oppImages = [
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
       <a href="<?= url('/gallery') ?>" class="group std-card-img rounded-lg bg-slate-900 shadow-sm border border-slate-200 block">
-        <img src="<?= asset('assets/images/bilateral-summit.jpg') ?>" alt="Bilateral Investment Summit" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        <img src="<?= asset('assets/images/news/wine-evening-2026-runway-finale.jpg') ?>" alt="Annual Wine Evening and Fashion Show 2026" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
         <div class="absolute inset-0 bg-gradient-to-t from-[#0b1e3b]/90 via-transparent to-transparent"></div>
         <div class="absolute bottom-3 left-3 right-3 text-white">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300 block">Paris &amp; Colombo</span>
-          <p class="font-serif-diplomatic text-sm font-bold m-0 text-white">Bilateral Investment Summit</p>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300 block">Cinnamon Grand • Nov 2026</span>
+          <p class="font-serif-diplomatic text-sm font-bold m-0 text-white">Wine Evening &amp; Fashion Show 2026</p>
         </div>
       </a>
       <a href="<?= url('/gallery') ?>" class="group std-card-img rounded-lg bg-slate-900 shadow-sm border border-slate-200 block">
-        <img src="<?= asset('assets/images/agm-governance.jpg') ?>" alt="22nd Annual General Meeting" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        <img src="<?= asset('assets/images/news/ambassador-remi-lambert-committee-2026.jpg') ?>" alt="2026/27 ExCo and Ambassador Rémi Lambert Meeting" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
         <div class="absolute inset-0 bg-gradient-to-t from-[#0b1e3b]/90 via-transparent to-transparent"></div>
         <div class="absolute bottom-3 left-3 right-3 text-white">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300 block">Galle Face Hotel</span>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300 block">Embassy of France • Oct 2026</span>
+          <p class="font-serif-diplomatic text-sm font-bold m-0 text-white">2026/27 ExCo &amp; Ambassador Meeting</p>
+        </div>
+      </a>
+      <a href="<?= url('/gallery') ?>" class="group std-card-img rounded-lg bg-slate-900 shadow-sm border border-slate-200 block">
+        <img src="<?= asset('assets/images/news/agm-22nd-2026-cover.jpg') ?>" alt="22nd Annual General Meeting" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0b1e3b]/90 via-transparent to-transparent"></div>
+        <div class="absolute bottom-3 left-3 right-3 text-white">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300 block">Galle Face Hotel • Jul 2026</span>
           <p class="font-serif-diplomatic text-sm font-bold m-0 text-white">22nd Annual General Meeting</p>
         </div>
       </a>
       <a href="<?= url('/gallery') ?>" class="group std-card-img rounded-lg bg-slate-900 shadow-sm border border-slate-200 block">
-        <img src="<?= asset('assets/images/gallery-embassy.jpg') ?>" alt="Embassy of France Diplomatic Reception" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        <img src="<?= asset('assets/images/news/members-day-2026-cover.jpg') ?>" alt="Annual Members’ Day 2026 at the Residence of France" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
         <div class="absolute inset-0 bg-gradient-to-t from-[#0b1e3b]/90 via-transparent to-transparent"></div>
         <div class="absolute bottom-3 left-3 right-3 text-white">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300 block">Embassy of France</span>
-          <p class="font-serif-diplomatic text-sm font-bold m-0 text-white">Diplomatic Trade Reception</p>
-        </div>
-      </a>
-      <a href="<?= url('/gallery') ?>" class="group std-card-img rounded-lg bg-slate-900 shadow-sm border border-slate-200 block">
-        <img src="<?= asset('assets/images/gallery-b2b.jpg') ?>" alt="Corporate B2B Matchmaking" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-        <div class="absolute inset-0 bg-gradient-to-t from-[#0b1e3b]/90 via-transparent to-transparent"></div>
-        <div class="absolute bottom-3 left-3 right-3 text-white">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300 block">Ceylon Chamber</span>
-          <p class="font-serif-diplomatic text-sm font-bold m-0 text-white">Incoming Delegation B2B Forum</p>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300 block">French Residence • Apr 2026</span>
+          <p class="font-serif-diplomatic text-sm font-bold m-0 text-white">Annual Members’ Day 2026</p>
         </div>
       </a>
     </div>

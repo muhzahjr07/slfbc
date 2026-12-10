@@ -40,6 +40,14 @@ $pressDirectory = $pressDirectory ?? [];
               In The Press (<?= count($pressDirectory) ?>)
             </a>
           <?php endif; ?>
+          <a href="<?= url('/events') ?>" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white rounded text-xs font-bold uppercase tracking-wider transition-all">
+            <span class="material-symbols-outlined text-sm text-amber-300">event</span>
+            Events &amp; Summits
+          </a>
+          <a href="<?= url('/gallery') ?>" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white rounded text-xs font-bold uppercase tracking-wider transition-all">
+            <span class="material-symbols-outlined text-sm text-amber-300">photo_library</span>
+            Photo Gallery
+          </a>
         </div>
       </div>
 

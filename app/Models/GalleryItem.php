@@ -12,7 +12,7 @@ class GalleryItem
     public static function all(): array
     {
         $pdo = Database::getConnection();
-        $stmt = $pdo->query("SELECT * FROM gallery_items ORDER BY display_order ASC, created_at DESC");
+        $stmt = $pdo->query("SELECT * FROM gallery_items ORDER BY event_date DESC, display_order ASC, id ASC");
         return $stmt->fetchAll();
     }
 

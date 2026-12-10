@@ -39,7 +39,7 @@ $phoneParis = \App\Models\SiteSetting::get('paris_phone', '+33 1 45 61 00');
 
     <!-- Desktop Navigation Menu -->
     <nav class="hidden xl:flex items-center gap-1 text-[14.5px] font-semibold text-slate-700" aria-label="Main Navigation">
-      <a class="px-2.5 py-2 hover:text-[#002654] transition-colors border-b-2 <?= isRouteActive('/') && !isRouteActive('/about') && !isRouteActive('/leadership') && !isRouteActive('/membership') && !isRouteActive('/members') && !isRouteActive('/opportunities') && !isRouteActive('/news') && !isRouteActive('/events') && !isRouteActive('/contact') ? 'text-[#002654] border-[#002654] font-bold' : 'border-transparent hover:border-slate-300' ?>" href="<?= url('/') ?>">Home</a>
+      <a class="px-2.5 py-2 hover:text-[#002654] transition-colors border-b-2 <?= isRouteActive('/') && !isRouteActive('/about') && !isRouteActive('/leadership') && !isRouteActive('/membership') && !isRouteActive('/members') && !isRouteActive('/opportunities') && !isRouteActive('/news') && !isRouteActive('/events') && !isRouteActive('/gallery') && !isRouteActive('/contact') ? 'text-[#002654] border-[#002654] font-bold' : 'border-transparent hover:border-slate-300' ?>" href="<?= url('/') ?>">Home</a>
       
       <!-- About Dropdown / Direct Link -->
       <a class="px-2.5 py-2 hover:text-[#002654] transition-colors border-b-2 <?= isRouteActive('/about') ? 'text-[#002654] border-[#002654] font-bold' : 'border-transparent hover:border-slate-300' ?>" href="<?= url('/about') ?>">About SLFBC</a>
@@ -59,8 +59,29 @@ $phoneParis = \App\Models\SiteSetting::get('paris_phone', '+33 1 45 61 00');
       <!-- Member Directory -->
       <a class="px-2.5 py-2 hover:text-[#002654] transition-colors border-b-2 <?= isRouteActive('/members') ? 'text-[#002654] border-[#002654] font-bold' : 'border-transparent hover:border-slate-300' ?>" href="<?= url('/members') ?>">Directory</a>
 
-      <!-- News & Events -->
-      <a class="px-2.5 py-2 hover:text-[#002654] transition-colors border-b-2 <?= isRouteActive('/news') || isRouteActive('/events') ? 'text-[#002654] border-[#002654] font-bold' : 'border-transparent hover:border-slate-300' ?>" href="<?= url('/news') ?>">News &amp; Events</a>
+      <!-- News & Events Dropdown (includes Photo Gallery) -->
+      <div class="relative group">
+        <a class="inline-flex items-center gap-0.5 px-2.5 py-2 hover:text-[#002654] transition-colors border-b-2 <?= isRouteActive('/news') || isRouteActive('/events') || isRouteActive('/gallery') ? 'text-[#002654] border-[#002654] font-bold' : 'border-transparent hover:border-slate-300' ?>" href="<?= url('/news') ?>" aria-haspopup="true">
+          News &amp; Events
+          <span class="material-symbols-outlined text-[18px] leading-none transition-transform duration-200 group-hover:rotate-180">expand_more</span>
+        </a>
+        <div class="hidden group-hover:block group-focus-within:block absolute left-0 top-full pt-2 w-60 z-50">
+          <div class="bg-white rounded-lg shadow-xl border border-slate-200 py-2">
+            <a class="flex items-center gap-2.5 px-4 py-2.5 text-sm transition-colors hover:bg-slate-50 hover:text-[#002654] <?= isRouteActive('/news') ? 'bg-blue-50 text-[#002654] font-bold' : 'text-slate-700 font-medium' ?>" href="<?= url('/news') ?>">
+              <span class="material-symbols-outlined text-lg text-[#002654]">newspaper</span>
+              <span>News &amp; Media Room</span>
+            </a>
+            <a class="flex items-center gap-2.5 px-4 py-2.5 text-sm transition-colors hover:bg-slate-50 hover:text-[#002654] <?= isRouteActive('/events') ? 'bg-blue-50 text-[#002654] font-bold' : 'text-slate-700 font-medium' ?>" href="<?= url('/events') ?>">
+              <span class="material-symbols-outlined text-lg text-[#002654]">event</span>
+              <span>Events &amp; Summits</span>
+            </a>
+            <a class="flex items-center gap-2.5 px-4 py-2.5 text-sm transition-colors hover:bg-slate-50 hover:text-[#002654] <?= isRouteActive('/gallery') ? 'bg-blue-50 text-[#002654] font-bold' : 'text-slate-700 font-medium' ?>" href="<?= url('/gallery') ?>">
+              <span class="material-symbols-outlined text-lg text-[#002654]">photo_library</span>
+              <span>Photo Gallery</span>
+            </a>
+          </div>
+        </div>
+      </div>
 
       <!-- Contact -->
       <a class="px-2.5 py-2 hover:text-[#002654] transition-colors border-b-2 <?= isRouteActive('/contact') ? 'text-[#002654] border-[#002654] font-bold' : 'border-transparent hover:border-slate-300' ?>" href="<?= url('/contact') ?>">Contact</a>

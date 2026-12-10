@@ -150,4 +150,45 @@ foreach ($articles as $art) {
 }
 
 $total = (int)$pdo->query("SELECT COUNT(*) FROM news WHERE status = 'published'")->fetchColumn();
-echo "=== Done! Inserted: {$inserted}, Updated: {$updated}, Total published articles: {$total} ===\n";
+echo "=== News Updated! Inserted: {$inserted}, Updated: {$updated}, Total published articles: {$total} ===\n";
+
+// 5. Upsert curated, deduplicated all-time Photo Gallery items (latest-first)
+$galleryFile = dirname(__DIR__) . '/database/gallery_curated.php';
+if (file_exists($galleryFile)) {
+    echo "=== Updating SLFBC Photo Gallery ===\n";
+    $galleryItems = require $galleryFile;
+
+    // Remove any old mock gallery images if present
+    $mockGalleryPaths = [
+        'assets/images/bilateral-summit.jpg',
+        'assets/images/agm-governance.jpg',
+        'assets/images/hero-bilateral.jpg',
+        'assets/images/gallery-embassy.jpg',
+        'assets/images/chamber-building.jpg',
+        'assets/images/gallery-b2b.jpg',
+    ];
+    $delGalStmt = $pdo->prepare("DELETE FROM gallery_items WHERE image_path = ?");
+    foreach ($mockGalleryPaths as $mgp) {
+        $delGalStmt->execute([$mgp]);
+    }
+
+    $findGal = $pdo->prepare("SELECT id FROM gallery_items WHERE image_path = ? LIMIT 1");
+    $updGal = $pdo->prepare("UPDATE gallery_items SET title = ?, category = ?, caption = ?, event_date = ?, display_order = ? WHERE id = ?");
+    $insGal = $pdo->prepare("INSERT INTO gallery_items (title, category, image_path, caption, event_date, display_order) VALUES (?, ?, ?, ?, ?, ?)");
+
+    $gIns = 0;
+    $gUpd = 0;
+    foreach ($galleryItems as $gi) {
+        $findGal->execute([$gi['image_path']]);
+        $gid = $findGal->fetchColumn();
+        if ($gid !== false) {
+            $updGal->execute([$gi['title'], $gi['category'], $gi['caption'], $gi['event_date'], $gi['display_order'], (int)$gid]);
+            $gUpd++;
+        } else {
+            $insGal->execute([$gi['title'], $gi['category'], $gi['image_path'], $gi['caption'], $gi['event_date'], $gi['display_order']]);
+            $gIns++;
+        }
+    }
+    $gTotal = (int)$pdo->query("SELECT COUNT(*) FROM gallery_items")->fetchColumn();
+    echo "=== Gallery Updated! Inserted: {$gIns}, Updated: {$gUpd}, Total gallery items: {$gTotal} ===\n";
+}

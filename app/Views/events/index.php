@@ -17,6 +17,18 @@
         <p class="font-sans text-base sm:text-lg text-slate-200 max-w-2xl mt-4 leading-relaxed m-0">
           Engage in high-level business forums, trade symposia, chamber assemblies, and ministerial roundtables connecting Sri Lanka and France.
         </p>
+
+        <!-- Cross-Navigation Pills -->
+        <div class="flex flex-wrap items-center gap-2.5 mt-6">
+          <a href="<?= url('/news') ?>" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white rounded text-xs font-bold uppercase tracking-wider transition-all">
+            <span class="material-symbols-outlined text-sm text-amber-300">newspaper</span>
+            News &amp; Media Room
+          </a>
+          <a href="<?= url('/gallery') ?>" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white rounded text-xs font-bold uppercase tracking-wider transition-all">
+            <span class="material-symbols-outlined text-sm text-amber-300">photo_library</span>
+            Photo Gallery
+          </a>
+        </div>
       </div>
       <div class="lg:col-span-5">
         <div class="bg-white/10 backdrop-blur-sm border border-white/20 p-2.5 rounded-lg shadow-xl">

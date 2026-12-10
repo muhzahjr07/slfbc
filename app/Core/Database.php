@@ -434,6 +434,20 @@ SQL;
             $oStmt->execute($op);
         }
 
+        // Curated & Deduplicated All-Time Verified SLFBC Photo Gallery (Latest-First)
+        $curatedGalleryFile = dirname(__DIR__, 2) . '/database/gallery_curated.php';
+        if (file_exists($curatedGalleryFile)) {
+            $galleryItems = require $curatedGalleryFile;
+            $gStmt = $pdo->prepare("INSERT OR REPLACE INTO gallery_items (id, title, category, image_path, caption, event_date, display_order) VALUES (?, ?, ?, ?, ?, ?, ?)");
+            $gIdx = 1;
+            foreach ($galleryItems as $gi) {
+                $gStmt->execute([
+                    $gIdx++, $gi['title'], $gi['category'], $gi['image_path'],
+                    $gi['caption'], $gi['event_date'], $gi['display_order'],
+                ]);
+            }
+        }
+
         // Site Settings
         $settings = [
             ['site_name', 'Sri Lanka–France Business Council', 'Official Council Name'],
