@@ -251,9 +251,9 @@
               </a>
             </li>
             <li>
-              <a href="<?= url('/news/french-business-delegation-concludes-logistics-tour') ?>" class="text-slate-700 hover:text-[#002654] hover:underline flex items-center gap-1.5">
+              <a href="<?= url('/news/slfbc-modart-international-annual-wine-evening-fashion-show-2026') ?>" class="text-slate-700 hover:text-[#002654] hover:underline flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-sm text-slate-400">arrow_forward</span>
-                French Delegation Logistics Briefing
+                Annual Wine Evening &amp; Fashion Show 2026
               </a>
             </li>
           </ul>

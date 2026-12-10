@@ -3,7 +3,8 @@
 declare(strict_types=1);
 
 /**
- * Migrate News Schema (source/video/gallery/press columns) & Seed Wine Evening 2026 Press Coverage
+ * Migrate News Schema (source/video/gallery/press columns), Remove Mock Build Articles,
+ * & Upsert Curated All-Time Verified SLFBC News Archive (Latest-First, Deduplicated)
  * Works on both SQLite (local/Render) and MySQL/MariaDB (cPanel production)
  *
  * Run via: php bin/update-news.php
@@ -45,58 +46,108 @@ foreach ($requiredCols as $colName => $colDef) {
     }
 }
 
-// 2. Ensure Press & Media Coverage category exists
+// 2. Ensure all 5 News Categories exist
+$categories = [
+    [1, 'Chamber Communiqués', 'chamber-communiques'],
+    [2, 'Bilateral Delegations', 'bilateral-delegations'],
+    [3, 'Trade Policy & Advisory', 'trade-policy-advisory'],
+    [4, 'Member News', 'member-news'],
+    [5, 'Press & Media Coverage', 'press-media-coverage'],
+];
 if ($driver === 'sqlite') {
-    $pdo->exec("INSERT OR IGNORE INTO news_categories (id, name, slug) VALUES (5, 'Press & Media Coverage', 'press-media-coverage')");
+    $catStmt = $pdo->prepare("INSERT OR IGNORE INTO news_categories (id, name, slug) VALUES (?, ?, ?)");
 } else {
-    $pdo->exec("INSERT INTO news_categories (id, name, slug) VALUES (5, 'Press & Media Coverage', 'press-media-coverage') ON DUPLICATE KEY UPDATE name = VALUES(name)");
+    $catStmt = $pdo->prepare("INSERT INTO news_categories (id, name, slug) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE name = VALUES(name)");
 }
-echo "  [+] Ensured category 'Press & Media Coverage' (id=5)\n";
-
-// 3. Upsert Wine Evening & Fashion Show 2026 articles
-$articles = require dirname(__DIR__) . '/database/news_wine_evening_2026.php';
-
-if ($driver === 'sqlite') {
-    $sql = "INSERT OR REPLACE INTO news
-            (id, category_id, title, slug, excerpt, content, cover_image, source_name, source_url, video_url, gallery_images, press_links, author, published_at, status, is_featured, meta_title, meta_description)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-} else {
-    $sql = "INSERT INTO news
-            (id, category_id, title, slug, excerpt, content, cover_image, source_name, source_url, video_url, gallery_images, press_links, author, published_at, status, is_featured, meta_title, meta_description)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            ON DUPLICATE KEY UPDATE
-            category_id = VALUES(category_id), title = VALUES(title), slug = VALUES(slug),
-            excerpt = VALUES(excerpt), content = VALUES(content), cover_image = VALUES(cover_image),
-            source_name = VALUES(source_name), source_url = VALUES(source_url), video_url = VALUES(video_url),
-            gallery_images = VALUES(gallery_images), press_links = VALUES(press_links),
-            author = VALUES(author), published_at = VALUES(published_at), status = VALUES(status),
-            is_featured = VALUES(is_featured), meta_title = VALUES(meta_title), meta_description = VALUES(meta_description)";
+foreach ($categories as $cat) {
+    $catStmt->execute($cat);
 }
+echo "  [+] Verified all 5 news categories\n";
 
-$stmt = $pdo->prepare($sql);
+// 3. Remove mock/placeholder articles created during initial development
+$mockSlugs = [
+    'french-business-delegation-concludes-logistics-tour',
+    'franco-lankan-renewable-energy-green-hydrogen-briefing',
+    '22nd-agm-elects-2026-27-executive-committee',
+];
+$delStmt = $pdo->prepare("DELETE FROM news WHERE slug = ?");
+$removedCount = 0;
+foreach ($mockSlugs as $mockSlug) {
+    $delStmt->execute([$mockSlug]);
+    $removedCount += $delStmt->rowCount();
+}
+echo "  [-] Removed {$removedCount} mock build article(s)\n";
+
+// 4. Upsert all curated, deduplicated all-time articles cleanly by slug (latest-first)
+$articles = require dirname(__DIR__) . '/database/news_curated.php';
+
+$findStmt = $pdo->prepare("SELECT id FROM news WHERE slug = ? LIMIT 1");
+$updateStmt = $pdo->prepare(
+    "UPDATE news SET
+        category_id = ?, title = ?, excerpt = ?, content = ?, cover_image = ?,
+        source_name = ?, source_url = ?, video_url = ?, gallery_images = ?, press_links = ?,
+        author = ?, published_at = ?, status = ?, is_featured = ?, meta_title = ?, meta_description = ?
+     WHERE id = ?"
+);
+$insertStmt = $pdo->prepare(
+    "INSERT INTO news
+        (category_id, title, slug, excerpt, content, cover_image, source_name, source_url, video_url, gallery_images, press_links, author, published_at, status, is_featured, meta_title, meta_description)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+);
+
+$inserted = 0;
+$updated = 0;
+
 foreach ($articles as $art) {
-    $stmt->execute([
-        $art['id'],
-        $art['category_id'],
-        $art['title'],
-        $art['slug'],
-        $art['excerpt'],
-        $art['content'],
-        $art['cover_image'],
-        $art['source_name'],
-        $art['source_url'],
-        $art['video_url'],
-        $art['gallery_images'],
-        $art['press_links'],
-        $art['author'],
-        $art['published_at'],
-        $art['status'],
-        $art['is_featured'],
-        $art['meta_title'],
-        $art['meta_description'],
-    ]);
-    echo "  [OK] Upserted article #{$art['id']}: {$art['title']}\n";
+    $findStmt->execute([$art['slug']]);
+    $existingId = $findStmt->fetchColumn();
+
+    if ($existingId !== false) {
+        $updateStmt->execute([
+            $art['category_id'],
+            $art['title'],
+            $art['excerpt'],
+            $art['content'],
+            $art['cover_image'],
+            $art['source_name'],
+            $art['source_url'],
+            $art['video_url'],
+            $art['gallery_images'],
+            $art['press_links'],
+            $art['author'],
+            $art['published_at'],
+            $art['status'],
+            $art['is_featured'],
+            $art['meta_title'],
+            $art['meta_description'],
+            (int)$existingId,
+        ]);
+        $updated++;
+        echo "  [UPD] {$art['published_at']} | {$art['title']}\n";
+    } else {
+        $insertStmt->execute([
+            $art['category_id'],
+            $art['title'],
+            $art['slug'],
+            $art['excerpt'],
+            $art['content'],
+            $art['cover_image'],
+            $art['source_name'],
+            $art['source_url'],
+            $art['video_url'],
+            $art['gallery_images'],
+            $art['press_links'],
+            $art['author'],
+            $art['published_at'],
+            $art['status'],
+            $art['is_featured'],
+            $art['meta_title'],
+            $art['meta_description'],
+        ]);
+        $inserted++;
+        echo "  [ADD] {$art['published_at']} | {$art['title']}\n";
+    }
 }
 
 $total = (int)$pdo->query("SELECT COUNT(*) FROM news WHERE status = 'published'")->fetchColumn();
-echo "=== Done! Total published articles in news table: {$total} ===\n";
+echo "=== Done! Inserted: {$inserted}, Updated: {$updated}, Total published articles: {$total} ===\n";

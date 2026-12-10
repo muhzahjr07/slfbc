@@ -289,10 +289,10 @@ $pressDirectory = $pressDirectory ?? [];
           <span class="text-xs font-bold uppercase tracking-widest text-[#8d4004]">National &amp; International Media</span>
         </div>
         <h2 class="font-serif-diplomatic text-2xl sm:text-3xl text-[#0b1e3b] font-bold m-0">
-          In The Press — Wine Evening &amp; Fashion Show 2026
+          In The Press &amp; Official Social Coverage
         </h2>
         <p class="text-sm text-slate-600 mt-2 mb-0 max-w-2xl">
-          Verified coverage across Sri Lankan English, Sinhala, and Tamil newsrooms as well as French digital press.
+          Verified press coverage across Sri Lankan English, Sinhala, and Tamil newsrooms, French digital press, and official SLFBC social media channels.
         </p>
       </div>
 

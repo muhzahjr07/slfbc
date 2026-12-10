@@ -366,40 +366,15 @@ SQL;
             $ncStmt->execute($nc);
         }
 
-        // News
-        $news = [
-            [1, 1, 'French Business Delegation Concludes Indian Ocean Logistics Tour', 'french-business-delegation-concludes-logistics-tour',
-            'A high-level mission representing 14 French multinational industrial contractors evaluated deep-water port operations and off-grid green energy opportunities at the Port of Colombo.',
-            '<p>A high-level commercial mission representing 14 French multinational industrial and engineering contractors recently concluded an extensive four-day evaluation tour of Sri Lanka’s logistics infrastructure and transshipment capabilities.</p><p>Coordinated by the Sri Lanka–France Business Council under the auspices of the Ceylon Chamber of Commerce and supported by the Embassy of France in Colombo, the delegation conducted strategic discussions with the Ministry of Ports and Shipping, the Board of Investment (BOI), and senior executive leadership of the Colombo Port Authority.</p><p>Key focus areas of the mission included evaluating deep-water container terminal operations, reviewing off-grid green port power transition pipelines, and exploring specialized cold-chain logistics hubs designed to serve high-value Indian Ocean shipping corridors.</p>',
-            'assets/images/news-logistics.jpg', 'Colombo Secretariat', '2026-03-14 10:00:00', 'published', 1,
-            'French Business Delegation Concludes Logistics Tour | SLFBC',
-            'High-level French trade delegation visits Port of Colombo to evaluate logistics and green energy opportunities.'],
-            [2, 2, '22nd Annual General Meeting Elects 2026/27 Executive Committee', '22nd-agm-elects-2026-27-executive-committee',
-            'Shaameel Mohideen elected President of the Sri Lanka–France Business Council alongside senior corporate leaders at the 22nd AGM held under The Ceylon Chamber of Commerce.',
-            '<p>The Sri Lanka–France Business Council (SLFBC) of The Ceylon Chamber of Commerce convened its 22nd Annual General Meeting in Colombo, graced by H.E. Rémi Lambert, Ambassador of the French Republic to Sri Lanka and the Maldives.</p><p>Shaameel Mohideen, Executive Director &amp; CEO of Spillburg Holdings (Pvt) Ltd, was elected President for the 2026/27 term, supported by Senior Vice President Zafir Hashim (John Keells Holdings PLC), Vice President Husni Salieh (Noyon Lanka), Honorary Treasurer Manura Wickramasinghe (Puritas / Hayleys Group), and Immediate Past President Andre Fernando (MAC Holdings).</p>',
-            'assets/images/agm-governance.jpg', 'Chamber Secretariat', '2026-07-24 09:30:00', 'published', 1,
-            '22nd AGM Elects 2026/27 Executive Committee | SLFBC',
-            'Shaameel Mohideen elected President of the Sri Lanka–France Business Council at the 22nd AGM.'],
-            [3, 3, 'Franco-Lankan Renewable Energy & Green Hydrogen Consortium Briefing', 'franco-lankan-renewable-energy-green-hydrogen-briefing',
-            'French clean-tech engineering firms and Sri Lankan utility operators outline joint venture frameworks for offshore wind and micro-grid deployment.',
-            '<p>Senior energy advisors from Paris and Colombo convened a technical roundtable focused on clean power grid modernization, solar storage, and green hydrogen infrastructure across Sri Lanka’s northern and western coastal corridors.</p>',
-            'assets/images/opp-energy.jpg', 'Economic Desk', '2026-05-19 14:00:00', 'published', 1,
-            'Franco-Lankan Renewable Energy Briefing | SLFBC',
-            'Joint venture frameworks for offshore wind and renewable energy between France and Sri Lanka.'],
-        ];
-        $nStmt = $pdo->prepare("INSERT OR REPLACE INTO news (id, category_id, title, slug, excerpt, content, cover_image, author, published_at, status, is_featured, meta_title, meta_description) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-        foreach ($news as $n) {
-            $nStmt->execute($n);
-        }
-
-        // Curated Wine Evening & Fashion Show 2026 Press Coverage, Photos & Videos
-        $wineNewsFile = dirname(__DIR__, 2) . '/database/news_wine_evening_2026.php';
-        if (file_exists($wineNewsFile)) {
-            $wineArticles = require $wineNewsFile;
+        // Curated & Deduplicated All-Time Verified SLFBC News Archive (Latest-First)
+        $curatedNewsFile = dirname(__DIR__, 2) . '/database/news_curated.php';
+        if (file_exists($curatedNewsFile)) {
+            $curatedArticles = require $curatedNewsFile;
             $wnStmt = $pdo->prepare("INSERT OR REPLACE INTO news (id, category_id, title, slug, excerpt, content, cover_image, source_name, source_url, video_url, gallery_images, press_links, author, published_at, status, is_featured, meta_title, meta_description) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-            foreach ($wineArticles as $wa) {
+            $idx = 1;
+            foreach ($curatedArticles as $wa) {
                 $wnStmt->execute([
-                    $wa['id'], $wa['category_id'], $wa['title'], $wa['slug'], $wa['excerpt'], $wa['content'],
+                    $idx++, $wa['category_id'], $wa['title'], $wa['slug'], $wa['excerpt'], $wa['content'],
                     $wa['cover_image'], $wa['source_name'], $wa['source_url'], $wa['video_url'],
                     $wa['gallery_images'], $wa['press_links'], $wa['author'], $wa['published_at'],
                     $wa['status'], $wa['is_featured'], $wa['meta_title'], $wa['meta_description'],

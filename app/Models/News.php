@@ -33,7 +33,7 @@ class News
             $params[] = $term;
         }
 
-        $sql .= " ORDER BY n.published_at DESC LIMIT ? OFFSET ?";
+        $sql .= " ORDER BY n.published_at DESC, n.id DESC LIMIT ? OFFSET ?";
         $params[] = $perPage;
         $params[] = $offset;
 
@@ -77,7 +77,7 @@ class News
                                FROM news n 
                                LEFT JOIN news_categories c ON n.category_id = c.id 
                                WHERE n.status = 'published' 
-                               ORDER BY n.published_at DESC LIMIT ?");
+                               ORDER BY n.published_at DESC, n.id DESC LIMIT ?");
         $stmt->bindValue(1, $limit, PDO::PARAM_INT);
         $stmt->execute();
         return $stmt->fetchAll();
@@ -111,7 +111,7 @@ class News
         $stmt = $pdo->query("SELECT n.*, c.name as category_name 
                              FROM news n 
                              LEFT JOIN news_categories c ON n.category_id = c.id 
-                             ORDER BY n.created_at DESC");
+                             ORDER BY n.published_at DESC, n.id DESC");
         return $stmt->fetchAll();
     }
 
@@ -122,7 +122,7 @@ class News
                                FROM news n
                                LEFT JOIN news_categories c ON n.category_id = c.id
                                WHERE n.status = 'published' AND n.id != ?
-                               ORDER BY n.published_at DESC LIMIT ?");
+                               ORDER BY n.published_at DESC, n.id DESC LIMIT ?");
         $stmt->bindValue(1, $excludeId, PDO::PARAM_INT);
         $stmt->bindValue(2, $limit, PDO::PARAM_INT);
         $stmt->execute();
@@ -135,7 +135,7 @@ class News
         $stmt = $pdo->query("SELECT id, title, slug, cover_image, source_name, source_url, video_url, press_links, published_at
                              FROM news
                              WHERE status = 'published'
-                             ORDER BY published_at DESC");
+                             ORDER BY published_at DESC, id DESC");
         return $stmt->fetchAll();
     }
 
